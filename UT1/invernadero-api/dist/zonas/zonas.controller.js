@@ -14,8 +14,8 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ZonasController = void 0;
 const common_1 = require("@nestjs/common");
-const update_umbrales_dto_js_1 = require("./dto/update-umbrales.dto.js");
 const zonas_service_js_1 = require("./zonas.service.js");
+const update_umbrales_dto_js_1 = require("./dto/update-umbrales.dto.js");
 let ZonasController = class ZonasController {
     zonasService;
     constructor(zonasService) {
@@ -24,17 +24,11 @@ let ZonasController = class ZonasController {
     encuentraTodos() {
         return this.zonasService.encuentraTodos();
     }
-    encuentraUno(id) {
-        return this.zonasService.encuentraUno(id);
+    encuentraUno(codigo) {
+        return this.zonasService.encuentraUno(codigo);
     }
-    actualizaUmbrales(id, dto) {
-        const zona = this.zonasService.encuentraUno(id);
-        if (dto.humedadSeca >= dto.humedadObjetivo) {
-            throw new common_1.BadRequestException('humedadSeca debe ser menor que humedadObjetivo');
-        }
-        zona.humedadSeca = dto.humedadSeca;
-        zona.humedadObjetivo = dto.humedadObjetivo;
-        return zona;
+    actualizaUmbrales(codigo, dto) {
+        return this.zonasService.actualizaUmbrales(codigo, dto);
     }
 };
 exports.ZonasController = ZonasController;

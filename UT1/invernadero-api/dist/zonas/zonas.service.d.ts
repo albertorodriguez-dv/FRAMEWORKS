@@ -1,16 +1,33 @@
+import { PrismaService } from '../prisma/prisma.service.js';
+import { UpdateUmbralesDto } from './dto/update-umbrales.dto.js';
 export declare class ZonasService {
-    encuentraTodos(): {
+    private readonly prisma;
+    constructor(prisma: PrismaService);
+    encuentraTodos(): Promise<{
         codigo: string;
         nombre: string;
         cultivo: string;
-        humedadSeca: number;
-        humedadObjetivo: number;
-    }[];
-    encuentraUno(id: string): {
+        superficieM2: unknown;
+        caudalLMin: unknown;
+        humedadSeca: {} | null;
+        humedadObjetivo: {} | null;
+    }[]>;
+    encuentraUno(id: string): Promise<{
         codigo: string;
         nombre: string;
         cultivo: string;
-        humedadSeca: number;
-        humedadObjetivo: number;
-    };
+        superficieM2: unknown;
+        caudalLMin: unknown;
+        humedadSeca: {} | null;
+        humedadObjetivo: {} | null;
+    }>;
+    actualizaUmbrales(id: string, dto: UpdateUmbralesDto): Promise<{
+        codigo: string;
+        nombre: string;
+        cultivo: string;
+        superficieM2: unknown;
+        caudalLMin: unknown;
+        humedadSeca: {} | null;
+        humedadObjetivo: {} | null;
+    }>;
 }

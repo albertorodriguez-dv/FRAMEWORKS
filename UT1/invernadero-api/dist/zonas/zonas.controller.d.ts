@@ -1,27 +1,33 @@
-import { UpdateUmbralesDto } from './dto/update-umbrales.dto.js';
 import { ZonasService } from './zonas.service.js';
+import { UpdateUmbralesDto } from './dto/update-umbrales.dto.js';
 export declare class ZonasController {
     private readonly zonasService;
     constructor(zonasService: ZonasService);
-    encuentraTodos(): {
+    encuentraTodos(): Promise<{
         codigo: string;
         nombre: string;
         cultivo: string;
-        humedadSeca: number;
-        humedadObjetivo: number;
-    }[];
-    encuentraUno(id: string): {
+        superficieM2: unknown;
+        caudalLMin: unknown;
+        humedadSeca: {} | null;
+        humedadObjetivo: {} | null;
+    }[]>;
+    encuentraUno(codigo: string): Promise<{
         codigo: string;
         nombre: string;
         cultivo: string;
-        humedadSeca: number;
-        humedadObjetivo: number;
-    };
-    actualizaUmbrales(id: string, dto: UpdateUmbralesDto): {
+        superficieM2: unknown;
+        caudalLMin: unknown;
+        humedadSeca: {} | null;
+        humedadObjetivo: {} | null;
+    }>;
+    actualizaUmbrales(codigo: string, dto: UpdateUmbralesDto): Promise<{
         codigo: string;
         nombre: string;
         cultivo: string;
-        humedadSeca: number;
-        humedadObjetivo: number;
-    };
+        superficieM2: unknown;
+        caudalLMin: unknown;
+        humedadSeca: {} | null;
+        humedadObjetivo: {} | null;
+    }>;
 }
