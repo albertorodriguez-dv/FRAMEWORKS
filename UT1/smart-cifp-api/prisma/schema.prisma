@@ -1,0 +1,85 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = ""
+  moduleFormat        = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model roles {
+  id       Int        @id
+  nombre   String     @db.VarChar(50)
+  usuarios usuarios[]
+}
+
+model estancias {
+  codigo_estancia        String                   @id @db.VarChar(8)
+  metros                 Int?
+  n_radiadores           Int?
+  estados_radiadores     estados_radiadores[]
+  lecturas               lecturas[]
+  temperatura_programada temperatura_programada[]
+}
+
+model usuarios {
+  email     String  @id @db.VarChar(100)
+  nombre    String? @db.VarChar(50)
+  apellidos String? @db.VarChar(50)
+  password  String  @db.VarChar(255)
+  id_rol    Int
+  roles     roles   @relation(fields: [id_rol], references: [id], onUpdate: Restrict, map: "fk_usuarios_rol")
+
+  @@index([id_rol], map: "fk_usuarios_rol")
+}
+
+model temperatura_programada {
+  id                  Int       @id @default(autoincrement())
+  temperatura_confort Decimal?  @db.Decimal(4, 1)
+  fecha               DateTime? @db.Date
+  horas               Int?      @db.TinyInt
+  minutos             Int?      @db.TinyInt
+  segundos            Int?      @db.TinyInt
+  codigo_estancia     String    @db.VarChar(8)
+  estancias           estancias @relation(fields: [codigo_estancia], references: [codigo_estancia], onUpdate: Restrict, map: "fk_tempprog_estancia")
+
+  @@index([codigo_estancia], map: "fk_tempprog_estancia")
+}
+
+model lecturas {
+  id               Int       @id @default(autoincrement())
+  temperatura_aula Decimal?  @db.Decimal(4, 1)
+  humedad_aula     Decimal?  @db.Decimal(4, 1)
+  fecha            DateTime? @db.Date
+  horas            Int?      @db.TinyInt
+  minutos          Int?      @db.TinyInt
+  segundos         Int?      @db.TinyInt
+  codigo_estancia  String    @db.VarChar(8)
+  estancias        estancias @relation(fields: [codigo_estancia], references: [codigo_estancia], onUpdate: Restrict, map: "fk_lecturas_estancia")
+
+  @@index([codigo_estancia], map: "fk_lecturas_estancia")
+}
+
+model estados_radiadores {
+  id                Int       @id @default(autoincrement())
+  estado_radiadores String    @db.VarChar(3)
+  fecha             DateTime? @db.Date
+  horas             Int?      @db.TinyInt
+  minutos           Int?      @db.TinyInt
+  segundos          Int?      @db.TinyInt
+  codigo_estancia   String    @db.VarChar(8)
+  estancias         estancias @relation(fields: [codigo_estancia], references: [codigo_estancia], onUpdate: Restrict, map: "fk_estrad_estancia")
+
+  @@index([codigo_estancia], map: "fk_estrad_estancia")
+}
+
+model estados_caldera {
+  id             Int       @id @default(autoincrement())
+  estado_caldera String    @db.VarChar(3)
+  fecha          DateTime? @db.Date
+  horas          Int?      @db.TinyInt
+  minutos        Int?      @db.TinyInt
+  segundos       Int?      @db.TinyInt
+}

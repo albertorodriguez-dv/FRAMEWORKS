@@ -28,6 +28,7 @@ export type LecturasMinAggregateOutputType = {
     temperatura_c: runtime.Decimal | null;
     humedad_suelo: runtime.Decimal | null;
     litros: runtime.Decimal | null;
+    fecha_hora: Date | null;
 };
 export type LecturasMaxAggregateOutputType = {
     id: number | null;
@@ -37,6 +38,7 @@ export type LecturasMaxAggregateOutputType = {
     temperatura_c: runtime.Decimal | null;
     humedad_suelo: runtime.Decimal | null;
     litros: runtime.Decimal | null;
+    fecha_hora: Date | null;
 };
 export type LecturasCountAggregateOutputType = {
     id: number;
@@ -46,6 +48,7 @@ export type LecturasCountAggregateOutputType = {
     temperatura_c: number;
     humedad_suelo: number;
     litros: number;
+    fecha_hora: number;
     _all: number;
 };
 export type LecturasAvgAggregateInputType = {
@@ -68,6 +71,7 @@ export type LecturasMinAggregateInputType = {
     temperatura_c?: true;
     humedad_suelo?: true;
     litros?: true;
+    fecha_hora?: true;
 };
 export type LecturasMaxAggregateInputType = {
     id?: true;
@@ -77,6 +81,7 @@ export type LecturasMaxAggregateInputType = {
     temperatura_c?: true;
     humedad_suelo?: true;
     litros?: true;
+    fecha_hora?: true;
 };
 export type LecturasCountAggregateInputType = {
     id?: true;
@@ -86,6 +91,7 @@ export type LecturasCountAggregateInputType = {
     temperatura_c?: true;
     humedad_suelo?: true;
     litros?: true;
+    fecha_hora?: true;
     _all?: true;
 };
 export type LecturasAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -124,6 +130,7 @@ export type LecturasGroupByOutputType = {
     temperatura_c: runtime.Decimal | null;
     humedad_suelo: runtime.Decimal | null;
     litros: runtime.Decimal;
+    fecha_hora: Date | null;
     _count: LecturasCountAggregateOutputType | null;
     _avg: LecturasAvgAggregateOutputType | null;
     _sum: LecturasSumAggregateOutputType | null;
@@ -144,6 +151,7 @@ export type lecturasWhereInput = {
     temperatura_c?: Prisma.DecimalNullableFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.DecimalNullableFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.DateTimeNullableFilter<"lecturas"> | Date | string | null;
     zonas?: Prisma.XOR<Prisma.ZonasScalarRelationFilter, Prisma.zonasWhereInput>;
 };
 export type lecturasOrderByWithRelationInput = {
@@ -154,6 +162,7 @@ export type lecturasOrderByWithRelationInput = {
     temperatura_c?: Prisma.SortOrderInput | Prisma.SortOrder;
     humedad_suelo?: Prisma.SortOrderInput | Prisma.SortOrder;
     litros?: Prisma.SortOrder;
+    fecha_hora?: Prisma.SortOrderInput | Prisma.SortOrder;
     zonas?: Prisma.zonasOrderByWithRelationInput;
     _relevance?: Prisma.lecturasOrderByRelevanceInput;
 };
@@ -169,6 +178,7 @@ export type lecturasWhereUniqueInput = Prisma.AtLeast<{
     temperatura_c?: Prisma.DecimalNullableFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.DecimalNullableFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.DateTimeNullableFilter<"lecturas"> | Date | string | null;
     zonas?: Prisma.XOR<Prisma.ZonasScalarRelationFilter, Prisma.zonasWhereInput>;
 }, "id" | "codigo_zona_fecha_hora">;
 export type lecturasOrderByWithAggregationInput = {
@@ -179,6 +189,7 @@ export type lecturasOrderByWithAggregationInput = {
     temperatura_c?: Prisma.SortOrderInput | Prisma.SortOrder;
     humedad_suelo?: Prisma.SortOrderInput | Prisma.SortOrder;
     litros?: Prisma.SortOrder;
+    fecha_hora?: Prisma.SortOrderInput | Prisma.SortOrder;
     _count?: Prisma.lecturasCountOrderByAggregateInput;
     _avg?: Prisma.lecturasAvgOrderByAggregateInput;
     _max?: Prisma.lecturasMaxOrderByAggregateInput;
@@ -196,6 +207,7 @@ export type lecturasScalarWhereWithAggregatesInput = {
     temperatura_c?: Prisma.DecimalNullableWithAggregatesFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.DecimalNullableWithAggregatesFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalWithAggregatesFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.DateTimeNullableWithAggregatesFilter<"lecturas"> | Date | string | null;
 };
 export type lecturasCreateInput = {
     fecha: Date | string;
@@ -203,6 +215,7 @@ export type lecturasCreateInput = {
     temperatura_c?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Date | string | null;
     zonas: Prisma.zonasCreateNestedOneWithoutLecturasInput;
 };
 export type lecturasUncheckedCreateInput = {
@@ -213,6 +226,7 @@ export type lecturasUncheckedCreateInput = {
     temperatura_c?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Date | string | null;
 };
 export type lecturasUpdateInput = {
     fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -220,6 +234,7 @@ export type lecturasUpdateInput = {
     temperatura_c?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     zonas?: Prisma.zonasUpdateOneRequiredWithoutLecturasNestedInput;
 };
 export type lecturasUncheckedUpdateInput = {
@@ -230,6 +245,7 @@ export type lecturasUncheckedUpdateInput = {
     temperatura_c?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 };
 export type lecturasCreateManyInput = {
     id?: number;
@@ -239,6 +255,7 @@ export type lecturasCreateManyInput = {
     temperatura_c?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Date | string | null;
 };
 export type lecturasUpdateManyMutationInput = {
     fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -246,6 +263,7 @@ export type lecturasUpdateManyMutationInput = {
     temperatura_c?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 };
 export type lecturasUncheckedUpdateManyInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -255,6 +273,7 @@ export type lecturasUncheckedUpdateManyInput = {
     temperatura_c?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 };
 export type lecturasOrderByRelevanceInput = {
     fields: Prisma.lecturasOrderByRelevanceFieldEnum | Prisma.lecturasOrderByRelevanceFieldEnum[];
@@ -274,6 +293,7 @@ export type lecturasCountOrderByAggregateInput = {
     temperatura_c?: Prisma.SortOrder;
     humedad_suelo?: Prisma.SortOrder;
     litros?: Prisma.SortOrder;
+    fecha_hora?: Prisma.SortOrder;
 };
 export type lecturasAvgOrderByAggregateInput = {
     id?: Prisma.SortOrder;
@@ -289,6 +309,7 @@ export type lecturasMaxOrderByAggregateInput = {
     temperatura_c?: Prisma.SortOrder;
     humedad_suelo?: Prisma.SortOrder;
     litros?: Prisma.SortOrder;
+    fecha_hora?: Prisma.SortOrder;
 };
 export type lecturasMinOrderByAggregateInput = {
     id?: Prisma.SortOrder;
@@ -298,6 +319,7 @@ export type lecturasMinOrderByAggregateInput = {
     temperatura_c?: Prisma.SortOrder;
     humedad_suelo?: Prisma.SortOrder;
     litros?: Prisma.SortOrder;
+    fecha_hora?: Prisma.SortOrder;
 };
 export type lecturasSumOrderByAggregateInput = {
     id?: Prisma.SortOrder;
@@ -319,6 +341,9 @@ export type NullableDecimalFieldUpdateOperationsInput = {
     decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string;
     multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string;
     divide?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+};
+export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null;
 };
 export type lecturasCreateNestedManyWithoutZonasInput = {
     create?: Prisma.XOR<Prisma.lecturasCreateWithoutZonasInput, Prisma.lecturasUncheckedCreateWithoutZonasInput> | Prisma.lecturasCreateWithoutZonasInput[] | Prisma.lecturasUncheckedCreateWithoutZonasInput[];
@@ -364,6 +389,7 @@ export type lecturasCreateWithoutZonasInput = {
     temperatura_c?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Date | string | null;
 };
 export type lecturasUncheckedCreateWithoutZonasInput = {
     id?: number;
@@ -372,6 +398,7 @@ export type lecturasUncheckedCreateWithoutZonasInput = {
     temperatura_c?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Date | string | null;
 };
 export type lecturasCreateOrConnectWithoutZonasInput = {
     where: Prisma.lecturasWhereUniqueInput;
@@ -405,6 +432,7 @@ export type lecturasScalarWhereInput = {
     temperatura_c?: Prisma.DecimalNullableFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.DecimalNullableFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalFilter<"lecturas"> | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.DateTimeNullableFilter<"lecturas"> | Date | string | null;
 };
 export type lecturasCreateManyZonasInput = {
     id?: number;
@@ -413,6 +441,7 @@ export type lecturasCreateManyZonasInput = {
     temperatura_c?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Date | string | null;
 };
 export type lecturasUpdateWithoutZonasInput = {
     fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -420,6 +449,7 @@ export type lecturasUpdateWithoutZonasInput = {
     temperatura_c?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 };
 export type lecturasUncheckedUpdateWithoutZonasInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -428,6 +458,7 @@ export type lecturasUncheckedUpdateWithoutZonasInput = {
     temperatura_c?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 };
 export type lecturasUncheckedUpdateManyWithoutZonasInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -436,6 +467,7 @@ export type lecturasUncheckedUpdateManyWithoutZonasInput = {
     temperatura_c?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     humedad_suelo?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null;
     litros?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 };
 export type lecturasSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
@@ -445,6 +477,7 @@ export type lecturasSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
     temperatura_c?: boolean;
     humedad_suelo?: boolean;
     litros?: boolean;
+    fecha_hora?: boolean;
     zonas?: boolean | Prisma.zonasDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["lecturas"]>;
 export type lecturasSelectScalar = {
@@ -455,8 +488,9 @@ export type lecturasSelectScalar = {
     temperatura_c?: boolean;
     humedad_suelo?: boolean;
     litros?: boolean;
+    fecha_hora?: boolean;
 };
-export type lecturasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo_zona" | "fecha" | "hora" | "temperatura_c" | "humedad_suelo" | "litros", ExtArgs["result"]["lecturas"]>;
+export type lecturasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo_zona" | "fecha" | "hora" | "temperatura_c" | "humedad_suelo" | "litros" | "fecha_hora", ExtArgs["result"]["lecturas"]>;
 export type lecturasInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     zonas?: boolean | Prisma.zonasDefaultArgs<ExtArgs>;
 };
@@ -473,6 +507,7 @@ export type $lecturasPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
         temperatura_c: runtime.Decimal | null;
         humedad_suelo: runtime.Decimal | null;
         litros: runtime.Decimal;
+        fecha_hora: Date | null;
     }, ExtArgs["result"]["lecturas"]>;
     composites: {};
 };
@@ -536,6 +571,7 @@ export interface lecturasFieldRefs {
     readonly temperatura_c: Prisma.FieldRef<"lecturas", 'Decimal'>;
     readonly humedad_suelo: Prisma.FieldRef<"lecturas", 'Decimal'>;
     readonly litros: Prisma.FieldRef<"lecturas", 'Decimal'>;
+    readonly fecha_hora: Prisma.FieldRef<"lecturas", 'DateTime'>;
 }
 export type lecturasFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.lecturasSelect<ExtArgs> | null;

@@ -1,44 +1,87 @@
-import { Injectable, Param, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service.js';
 
-const ESTANCIAS = [
-  { codigo: 'A23', nRadiadores: 2, temperaturaConfort: 21 },
-  { codigo: 'A24', nRadiadores: 2, temperaturaConfort: 21 },
-  { codigo: 'A25', nRadiadores: 3, temperaturaConfort: 20 },
-  { codigo: 'A26', nRadiadores: 3, temperaturaConfort: 20 },
-  { codigo: 'A27', nRadiadores: 2, temperaturaConfort: 21 },
-];
+const INCLUDE_ESTANCIA = {
+  temperatura_programada: {
+    orderBy: [
+      { fecha: 'desc' as const },
+      { horas: 'desc' as const },
+      { minutos: 'desc' as const },
+      { segundos: 'desc' as const },
+      { id: 'desc' as const },
+    ],
+    take: 1,
+  },
+};
+
+function toApiEstancia(e: {
+  codigo_estancia: string;
+  metros: number | null;
+  n_radiadores: number | null;
+  temperatura_programada: { temperatura_confort: unknown }[];
+}) {
+  return {
+    codigo: e.codigo_estancia,
+    metros: e.metros,
+    nRadiadores: e.n_radiadores,
+    temperaturaConfort: e.temperatura_programada[0]?.temperatura_confort ?? null,
+  };
+}
 
 @Injectable()
 export class EstanciasService {
-  getAll() {
-    return ESTANCIAS;
+  constructor(private readonly prisma: PrismaService) {}
+
+  async getAll() {
+    const estancias = await this.prisma.estancias.findMany({
+      include: INCLUDE_ESTANCIA,
+      orderBy: { codigo_estancia: 'asc' },
+    });
+    return estancias.map(toApiEstancia);
   }
 
-  getNumberElements(): string {
-    return 'El número total de estancias es ' + ESTANCIAS.length;
+  async getNumberElements() {
+    const n = await this.prisma.estancias.count();
+    return 'El número total de estancias es ' + n;
   }
 
-  getOne(@Param('codigo') id: string) {
-    for (let i: number = 0; i < ESTANCIAS.length; i++) {
-      if (ESTANCIAS[i].codigo === id) {
-        return ESTANCIAS[i];
-      }
+  async getOne(id: string) {
+    const e = await this.prisma.estancias.findUnique({
+      where: { codigo_estancia: id },
+      include: INCLUDE_ESTANCIA,
+    });
+    if (!e) {
+      throw new NotFoundException(`No existe una estancia con el código: ${id}`);
     }
-    throw new NotFoundException(`No existe una zona con el código: ${id}`);
+    return toApiEstancia(e);
   }
 
-  NumeroTotalRadiadores(): number {
-    let total: number = 0;
-
-    for (let i: number = 0; i < ESTANCIAS.length; i++) {
-      total += ESTANCIAS[i].nRadiadores;
-    }
-
-    return total;
+  async NumeroTotalRadiadores() {
+    const r = await this.prisma.estancias.aggregate({
+      _sum: { n_radiadores: true },
+    });
+    return r._sum.n_radiadores ?? 0;
   }
 
-  NumeroRadiadoresEstancias(id: string): number {
-    const estancia = this.getOne(id);
-    return estancia.nRadiadores;
+  async NumeroRadiadoresEstancias(id: string) {
+    return (await this.getOne(id)).nRadiadores ?? 0;
+  }
+
+  async actualizaTemperaturaConfort(id: string, temperatura: number) {
+    await this.getOne(id);
+
+    const ahora = new Date();
+    await this.prisma.temperatura_programada.create({
+      data: {
+        temperatura_confort: temperatura,
+        fecha: ahora,
+        horas: ahora.getHours(),
+        minutos: ahora.getMinutes(),
+        segundos: ahora.getSeconds(),
+        codigo_estancia: id,
+      },
+    });
+
+    return this.getOne(id);
   }
 }

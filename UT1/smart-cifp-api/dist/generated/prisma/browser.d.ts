@@ -1,0 +1,11 @@
+import * as Prisma from './internal/prismaNamespaceBrowser';
+export { Prisma };
+export * as $Enums from './enums';
+export * from './enums';
+export type roles = Prisma.rolesModel;
+export type estancias = Prisma.estanciasModel;
+export type usuarios = Prisma.usuariosModel;
+export type temperatura_programada = Prisma.temperatura_programadaModel;
+export type lecturas = Prisma.lecturasModel;
+export type estados_radiadores = Prisma.estados_radiadoresModel;
+export type estados_caldera = Prisma.estados_calderaModel;

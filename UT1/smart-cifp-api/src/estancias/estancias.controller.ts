@@ -1,12 +1,4 @@
-import {
-  Controller,
-  Get,
-  Param,
-  Patch,
-  Body,
-  NotFoundException,
-  BadRequestException,
-} from '@nestjs/common';
+import { Controller, Get, Param, Patch, Body } from '@nestjs/common';
 import { UpdateTemperaturaConfortDto } from './dto/update-estancias.dto.js';
 import { EstanciasService } from './estancias.service.js';
 
@@ -34,9 +26,9 @@ export class EstanciasController {
     @Param('codigo') id: string,
     @Body() dto: UpdateTemperaturaConfortDto,
   ) {
-    const estancia = this.estanciasService.getOne(id);
-
-    estancia.temperaturaConfort = dto.temperaturaConfort;
-    return estancia;
+    return this.estanciasService.actualizaTemperaturaConfort(
+      id,
+      dto.temperaturaConfort,
+    );
   }
 }

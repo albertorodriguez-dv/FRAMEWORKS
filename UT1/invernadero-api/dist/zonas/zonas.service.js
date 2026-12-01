@@ -53,25 +53,26 @@ let ZonasService = class ZonasService {
         }
         return toApiZona(zona);
     }
-    async actualizaUmbrales(id, dto) {
+    async actualizaUmbrales(id, dto, idUsuario = null) {
         if (dto.humedadSeca >= dto.humedadObjetivo) {
             throw new common_1.BadRequestException('humedadSeca debe ser menor que humedadObjetivo');
         }
-        await this.encuentraUno(id);
-        const zona = await this.prisma.zonas.update({
-            where: { codigo_zona: id },
-            include: INCLUDE_ZONA,
-            data: {
-                umbrales_riego: {
-                    create: {
-                        humedad_seca: dto.humedadSeca,
-                        humedad_objetivo: dto.humedadObjetivo,
-                        fecha_hora: new Date(),
-                    },
+        await this.prisma.$transaction(async (tx) => {
+            const zona = await tx.zonas.findUnique({ where: { codigo_zona: id } });
+            if (!zona) {
+                throw new common_1.NotFoundException(`Zona ${id} no encontrada`);
+            }
+            await tx.umbrales_riego.create({
+                data: {
+                    codigo_zona: id,
+                    humedad_seca: dto.humedadSeca,
+                    humedad_objetivo: dto.humedadObjetivo,
+                    fecha_hora: new Date(),
+                    id_usuario: idUsuario,
                 },
-            },
+            });
         });
-        return toApiZona(zona);
+        return this.encuentraUno(id);
     }
 };
 exports.ZonasService = ZonasService;
