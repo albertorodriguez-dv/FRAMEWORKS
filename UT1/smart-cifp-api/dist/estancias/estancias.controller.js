@@ -14,6 +14,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EstanciasController = void 0;
 const common_1 = require("@nestjs/common");
+const update_estancias_dto_js_1 = require("./dto/update-estancias.dto.js");
 const estancias_service_js_1 = require("./estancias.service.js");
 let EstanciasController = class EstanciasController {
     estanciasService;
@@ -28,6 +29,9 @@ let EstanciasController = class EstanciasController {
     }
     findOne(codigo) {
         return this.estanciasService.getOne(codigo);
+    }
+    actualizaEstancias(id, dto) {
+        return this.estanciasService.actualizaTemperaturaConfort(id, dto.temperaturaConfort);
     }
 };
 exports.EstanciasController = EstanciasController;
@@ -50,6 +54,14 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], EstanciasController.prototype, "findOne", null);
+__decorate([
+    (0, common_1.Patch)(':codigo/estancias'),
+    __param(0, (0, common_1.Param)('codigo')),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, update_estancias_dto_js_1.UpdateTemperaturaConfortDto]),
+    __metadata("design:returntype", void 0)
+], EstanciasController.prototype, "actualizaEstancias", null);
 exports.EstanciasController = EstanciasController = __decorate([
     (0, common_1.Controller)('estancias'),
     __metadata("design:paramtypes", [estancias_service_js_1.EstanciasService])

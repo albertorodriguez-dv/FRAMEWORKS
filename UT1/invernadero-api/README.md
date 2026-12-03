@@ -21,6 +21,32 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
+## Invernadero API
+
+API NestJS + Prisma 7 + MariaDB. Comparte contenedor con `smart-cifp-api`.
+
+### Base de datos
+
+```bash
+# desde UT1
+docker compose up -d
+# o desde esta carpeta
+docker compose -f ../docker-compose.yml up -d
+```
+
+- Contenedor: `ut1-mariadb` (imagen `mariadb:11`)
+- Esquema de esta API: `invernadero`
+- Script de estructura y datos: `docker/init/invernadero_con_datos.sql`
+- Puerto en el host: **3307** (el 3306 suele estar ocupado por XAMPP/MySQL)
+
+```bash
+cp .env.example .env
+npm install
+npm run prisma:generate
+npm run build
+npm run start:prod   # http://localhost:3000
+```
+
 ## Description
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.

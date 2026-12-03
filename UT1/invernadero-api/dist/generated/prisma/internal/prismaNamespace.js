@@ -105,7 +105,8 @@ exports.LecturasScalarFieldEnum = {
     hora: 'hora',
     temperatura_c: 'temperatura_c',
     humedad_suelo: 'humedad_suelo',
-    litros: 'litros'
+    litros: 'litros',
+    fecha_hora: 'fecha_hora'
 };
 exports.RolesScalarFieldEnum = {
     id_rol: 'id_rol',

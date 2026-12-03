@@ -1,0 +1,7 @@
+# Contenedor MariaDB compartido con invernadero-api.
+# El compose real vive en la raiz de UT1 y monta los dos scripts de inicializacion:
+#   invernadero-api  -> esquema `invernadero`
+#   smart-cifp-api   -> esquema `BBDDIoT`
+name: ut1
+include:
+  - ../../../docker-compose.yml

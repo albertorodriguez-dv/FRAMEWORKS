@@ -1,0 +1,15 @@
+import * as runtime from "@prisma/client/runtime/client";
+import * as $Class from "./internal/class";
+import * as Prisma from "./internal/prismaNamespace";
+export * as $Enums from './enums';
+export * from "./enums";
+export declare const PrismaClient: $Class.PrismaClientConstructor;
+export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>;
+export { Prisma };
+export type roles = Prisma.rolesModel;
+export type estancias = Prisma.estanciasModel;
+export type usuarios = Prisma.usuariosModel;
+export type temperatura_programada = Prisma.temperatura_programadaModel;
+export type lecturas = Prisma.lecturasModel;
+export type estados_radiadores = Prisma.estados_radiadoresModel;
+export type estados_caldera = Prisma.estados_calderaModel;

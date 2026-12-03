@@ -8,54 +8,84 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-var __param = (this && this.__param) || function (paramIndex, decorator) {
-    return function (target, key) { decorator(target, key, paramIndex); }
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EstanciasService = void 0;
 const common_1 = require("@nestjs/common");
-const ESTANCIAS = [
-    { codigo: 'A23', nRadiadores: 2, temperaturaConfort: 21 },
-    { codigo: 'A24', nRadiadores: 2, temperaturaConfort: 21 },
-    { codigo: 'A25', nRadiadores: 3, temperaturaConfort: 20 },
-    { codigo: 'A26', nRadiadores: 3, temperaturaConfort: 20 },
-    { codigo: 'A27', nRadiadores: 2, temperaturaConfort: 21 },
-];
+const prisma_service_js_1 = require("../prisma/prisma.service.js");
+const INCLUDE_ESTANCIA = {
+    temperatura_programada: {
+        orderBy: [
+            { fecha: 'desc' },
+            { horas: 'desc' },
+            { minutos: 'desc' },
+            { segundos: 'desc' },
+            { id: 'desc' },
+        ],
+        take: 1,
+    },
+};
+function toApiEstancia(e) {
+    return {
+        codigo: e.codigo_estancia,
+        metros: e.metros,
+        nRadiadores: e.n_radiadores,
+        temperaturaConfort: e.temperatura_programada[0]?.temperatura_confort ?? null,
+    };
+}
 let EstanciasService = class EstanciasService {
-    getAll() {
-        return ESTANCIAS;
+    prisma;
+    constructor(prisma) {
+        this.prisma = prisma;
     }
-    getNumberElements() {
-        return 'El número total de estancias es ' + ESTANCIAS.length;
+    async getAll() {
+        const estancias = await this.prisma.estancias.findMany({
+            include: INCLUDE_ESTANCIA,
+            orderBy: { codigo_estancia: 'asc' },
+        });
+        return estancias.map(toApiEstancia);
     }
-    getOne(id) {
-        for (let i = 0; i < ESTANCIAS.length; i++) {
-            if (ESTANCIAS[i].codigo === id) {
-                return ESTANCIAS[i];
-            }
+    async getNumberElements() {
+        const n = await this.prisma.estancias.count();
+        return 'El número total de estancias es ' + n;
+    }
+    async getOne(id) {
+        const e = await this.prisma.estancias.findUnique({
+            where: { codigo_estancia: id },
+            include: INCLUDE_ESTANCIA,
+        });
+        if (!e) {
+            throw new common_1.NotFoundException(`No existe una estancia con el código: ${id}`);
         }
-        throw new common_1.NotFoundException(`No existe una zona con el código: ${id}`);
+        return toApiEstancia(e);
     }
-    NumeroTotalRadiadores() {
-        let total = 0;
-        for (let i = 0; i < ESTANCIAS.length; i++) {
-            total += ESTANCIAS[i].nRadiadores;
-        }
-        return total;
+    async NumeroTotalRadiadores() {
+        const r = await this.prisma.estancias.aggregate({
+            _sum: { n_radiadores: true },
+        });
+        return r._sum.n_radiadores ?? 0;
     }
-    NumeroRadiadoresEstancias(id) {
-        const estancia = this.getOne(id);
-        return estancia.nRadiadores;
+    async NumeroRadiadoresEstancias(id) {
+        return (await this.getOne(id)).nRadiadores ?? 0;
+    }
+    async actualizaTemperaturaConfort(id, temperatura) {
+        await this.getOne(id);
+        const ahora = new Date();
+        await this.prisma.temperatura_programada.create({
+            data: {
+                temperatura_confort: temperatura,
+                fecha: ahora,
+                horas: ahora.getHours(),
+                minutos: ahora.getMinutes(),
+                segundos: ahora.getSeconds(),
+                codigo_estancia: id,
+            },
+        });
+        return this.getOne(id);
     }
 };
 exports.EstanciasService = EstanciasService;
-__decorate([
-    __param(0, (0, common_1.Param)('codigo')),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", void 0)
-], EstanciasService.prototype, "getOne", null);
 exports.EstanciasService = EstanciasService = __decorate([
-    (0, common_1.Injectable)()
+    (0, common_1.Injectable)(),
+    __metadata("design:paramtypes", [prisma_service_js_1.PrismaService])
 ], EstanciasService);
 //# sourceMappingURL=estancias.service.js.map

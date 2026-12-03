@@ -1,6 +1,5 @@
 node_modules
-dist
-# Variables de entorno fuera del control de versiones
+# Keep environment variables out of version control
 .env
-# Cliente de Prisma generado (se recrea con `npm install` o `npx prisma generate`)
-/src/generated
+
+/generated/prisma

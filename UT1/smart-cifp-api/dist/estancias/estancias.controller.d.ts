@@ -1,16 +1,25 @@
+import { UpdateTemperaturaConfortDto } from './dto/update-estancias.dto.js';
 import { EstanciasService } from './estancias.service.js';
 export declare class EstanciasController {
     private readonly estanciasService;
     constructor(estanciasService: EstanciasService);
-    findAll(): {
+    findAll(): Promise<{
         codigo: string;
-        nRadiadores: number;
-        temperaturaConfort: number;
-    }[];
-    getNumberElements(): string;
-    findOne(codigo: string): {
+        metros: number | null;
+        nRadiadores: number | null;
+        temperaturaConfort: {} | null;
+    }[]>;
+    getNumberElements(): Promise<string>;
+    findOne(codigo: string): Promise<{
         codigo: string;
-        nRadiadores: number;
-        temperaturaConfort: number;
-    };
+        metros: number | null;
+        nRadiadores: number | null;
+        temperaturaConfort: {} | null;
+    }>;
+    actualizaEstancias(id: string, dto: UpdateTemperaturaConfortDto): Promise<{
+        codigo: string;
+        metros: number | null;
+        nRadiadores: number | null;
+        temperaturaConfort: {} | null;
+    }>;
 }

@@ -1,15 +1,26 @@
+import { PrismaService } from '../prisma/prisma.service.js';
 export declare class EstanciasService {
-    getAll(): {
+    private readonly prisma;
+    constructor(prisma: PrismaService);
+    getAll(): Promise<{
         codigo: string;
-        nRadiadores: number;
-        temperaturaConfort: number;
-    }[];
-    getNumberElements(): string;
-    getOne(id: string): {
+        metros: number | null;
+        nRadiadores: number | null;
+        temperaturaConfort: {} | null;
+    }[]>;
+    getNumberElements(): Promise<string>;
+    getOne(id: string): Promise<{
         codigo: string;
-        nRadiadores: number;
-        temperaturaConfort: number;
-    };
-    NumeroTotalRadiadores(): number;
-    NumeroRadiadoresEstancias(id: string): number;
+        metros: number | null;
+        nRadiadores: number | null;
+        temperaturaConfort: {} | null;
+    }>;
+    NumeroTotalRadiadores(): Promise<number>;
+    NumeroRadiadoresEstancias(id: string): Promise<number>;
+    actualizaTemperaturaConfort(id: string, temperatura: number): Promise<{
+        codigo: string;
+        metros: number | null;
+        nRadiadores: number | null;
+        temperaturaConfort: {} | null;
+    }>;
 }

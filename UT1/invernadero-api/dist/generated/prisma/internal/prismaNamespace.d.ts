@@ -777,6 +777,7 @@ export declare const LecturasScalarFieldEnum: {
     readonly temperatura_c: "temperatura_c";
     readonly humedad_suelo: "humedad_suelo";
     readonly litros: "litros";
+    readonly fecha_hora: "fecha_hora";
 };
 export type LecturasScalarFieldEnum = (typeof LecturasScalarFieldEnum)[keyof typeof LecturasScalarFieldEnum];
 export declare const RolesScalarFieldEnum: {

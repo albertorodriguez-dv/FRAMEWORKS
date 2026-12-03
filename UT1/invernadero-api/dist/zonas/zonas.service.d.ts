@@ -21,7 +21,7 @@ export declare class ZonasService {
         humedadSeca: {} | null;
         humedadObjetivo: {} | null;
     }>;
-    actualizaUmbrales(id: string, dto: UpdateUmbralesDto): Promise<{
+    actualizaUmbrales(id: string, dto: UpdateUmbralesDto, idUsuario?: number | null): Promise<{
         codigo: string;
         nombre: string;
         cultivo: string;
