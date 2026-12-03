@@ -24,7 +24,8 @@ function toApiEstancia(e: {
     codigo: e.codigo_estancia,
     metros: e.metros,
     nRadiadores: e.n_radiadores,
-    temperaturaConfort: e.temperatura_programada[0]?.temperatura_confort ?? null,
+    temperaturaConfort:
+      e.temperatura_programada[0]?.temperatura_confort ?? null,
   };
 }
 
@@ -51,7 +52,9 @@ export class EstanciasService {
       include: INCLUDE_ESTANCIA,
     });
     if (!e) {
-      throw new NotFoundException(`No existe una estancia con el código: ${id}`);
+      throw new NotFoundException(
+        `No existe una estancia con el código: ${id}`,
+      );
     }
     return toApiEstancia(e);
   }
