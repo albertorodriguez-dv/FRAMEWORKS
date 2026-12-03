@@ -1,0 +1,16 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = ""
+  moduleFormat        = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model estancias {
+  codigo              String  @id @db.VarChar(10)
+  n_radiadores        Int
+  temperatura_confort Decimal @db.Decimal(4, 1)
+}
