@@ -973,6 +973,7 @@ export const LecturasScalarFieldEnum = {
   horas: 'horas',
   minutos: 'minutos',
   segundos: 'segundos',
+  fecha_hora: 'fecha_hora',
   codigo_estancia: 'codigo_estancia'
 } as const
 

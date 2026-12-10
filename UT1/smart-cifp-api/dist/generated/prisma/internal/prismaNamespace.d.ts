@@ -713,6 +713,7 @@ export declare const LecturasScalarFieldEnum: {
     readonly horas: "horas";
     readonly minutos: "minutos";
     readonly segundos: "segundos";
+    readonly fecha_hora: "fecha_hora";
     readonly codigo_estancia: "codigo_estancia";
 };
 export type LecturasScalarFieldEnum = (typeof LecturasScalarFieldEnum)[keyof typeof LecturasScalarFieldEnum];

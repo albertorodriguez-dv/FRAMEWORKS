@@ -15,7 +15,7 @@ async function bootstrap() {
     }));
     app.useGlobalInterceptors(new logging_interceptor_1.LoggingInterceptor(), new transform_interceptor_1.TransformInterceptor());
     app.useGlobalFilters(new http_exception_filter_1.HttpExceptionFilter());
-    await app.listen(process.env.PORT ?? 3000);
+    await app.listen(process.env.PORT ?? 3001);
 }
 void bootstrap();
 //# sourceMappingURL=main.js.map

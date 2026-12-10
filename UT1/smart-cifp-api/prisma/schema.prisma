@@ -56,6 +56,7 @@ model lecturas {
   horas            Int?      @db.TinyInt
   minutos          Int?      @db.TinyInt
   segundos         Int?      @db.TinyInt
+  fecha_hora       DateTime?
   codigo_estancia  String    @db.VarChar(8)
   estancias        estancias @relation(fields: [codigo_estancia], references: [codigo_estancia], onUpdate: Restrict, map: "fk_lecturas_estancia")
 

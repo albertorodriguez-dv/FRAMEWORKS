@@ -31,7 +31,7 @@ let EstanciasController = class EstanciasController {
         return this.estanciasService.getOne(codigo);
     }
     actualizaEstancias(id, dto) {
-        return this.estanciasService.actualizaTemperaturaConfort(id, dto.temperaturaConfort);
+        return this.estanciasService.updateTemperaturaConfort(id, dto);
     }
 };
 exports.EstanciasController = EstanciasController;

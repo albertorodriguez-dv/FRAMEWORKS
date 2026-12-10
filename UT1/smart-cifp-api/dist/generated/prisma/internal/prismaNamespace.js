@@ -107,6 +107,7 @@ exports.LecturasScalarFieldEnum = {
     horas: 'horas',
     minutos: 'minutos',
     segundos: 'segundos',
+    fecha_hora: 'fecha_hora',
     codigo_estancia: 'codigo_estancia'
 };
 exports.Estados_radiadoresScalarFieldEnum = {

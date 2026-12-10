@@ -52,6 +52,7 @@ export type LecturasMinAggregateOutputType = {
   horas: number | null
   minutos: number | null
   segundos: number | null
+  fecha_hora: Date | null
   codigo_estancia: string | null
 }
 
@@ -63,6 +64,7 @@ export type LecturasMaxAggregateOutputType = {
   horas: number | null
   minutos: number | null
   segundos: number | null
+  fecha_hora: Date | null
   codigo_estancia: string | null
 }
 
@@ -74,6 +76,7 @@ export type LecturasCountAggregateOutputType = {
   horas: number
   minutos: number
   segundos: number
+  fecha_hora: number
   codigo_estancia: number
   _all: number
 }
@@ -105,6 +108,7 @@ export type LecturasMinAggregateInputType = {
   horas?: true
   minutos?: true
   segundos?: true
+  fecha_hora?: true
   codigo_estancia?: true
 }
 
@@ -116,6 +120,7 @@ export type LecturasMaxAggregateInputType = {
   horas?: true
   minutos?: true
   segundos?: true
+  fecha_hora?: true
   codigo_estancia?: true
 }
 
@@ -127,6 +132,7 @@ export type LecturasCountAggregateInputType = {
   horas?: true
   minutos?: true
   segundos?: true
+  fecha_hora?: true
   codigo_estancia?: true
   _all?: true
 }
@@ -225,6 +231,7 @@ export type LecturasGroupByOutputType = {
   horas: number | null
   minutos: number | null
   segundos: number | null
+  fecha_hora: Date | null
   codigo_estancia: string
   _count: LecturasCountAggregateOutputType | null
   _avg: LecturasAvgAggregateOutputType | null
@@ -259,6 +266,7 @@ export type lecturasWhereInput = {
   horas?: Prisma.IntNullableFilter<"lecturas"> | number | null
   minutos?: Prisma.IntNullableFilter<"lecturas"> | number | null
   segundos?: Prisma.IntNullableFilter<"lecturas"> | number | null
+  fecha_hora?: Prisma.DateTimeNullableFilter<"lecturas"> | Date | string | null
   codigo_estancia?: Prisma.StringFilter<"lecturas"> | string
   estancias?: Prisma.XOR<Prisma.EstanciasScalarRelationFilter, Prisma.estanciasWhereInput>
 }
@@ -271,6 +279,7 @@ export type lecturasOrderByWithRelationInput = {
   horas?: Prisma.SortOrderInput | Prisma.SortOrder
   minutos?: Prisma.SortOrderInput | Prisma.SortOrder
   segundos?: Prisma.SortOrderInput | Prisma.SortOrder
+  fecha_hora?: Prisma.SortOrderInput | Prisma.SortOrder
   codigo_estancia?: Prisma.SortOrder
   estancias?: Prisma.estanciasOrderByWithRelationInput
   _relevance?: Prisma.lecturasOrderByRelevanceInput
@@ -287,6 +296,7 @@ export type lecturasWhereUniqueInput = Prisma.AtLeast<{
   horas?: Prisma.IntNullableFilter<"lecturas"> | number | null
   minutos?: Prisma.IntNullableFilter<"lecturas"> | number | null
   segundos?: Prisma.IntNullableFilter<"lecturas"> | number | null
+  fecha_hora?: Prisma.DateTimeNullableFilter<"lecturas"> | Date | string | null
   codigo_estancia?: Prisma.StringFilter<"lecturas"> | string
   estancias?: Prisma.XOR<Prisma.EstanciasScalarRelationFilter, Prisma.estanciasWhereInput>
 }, "id">
@@ -299,6 +309,7 @@ export type lecturasOrderByWithAggregationInput = {
   horas?: Prisma.SortOrderInput | Prisma.SortOrder
   minutos?: Prisma.SortOrderInput | Prisma.SortOrder
   segundos?: Prisma.SortOrderInput | Prisma.SortOrder
+  fecha_hora?: Prisma.SortOrderInput | Prisma.SortOrder
   codigo_estancia?: Prisma.SortOrder
   _count?: Prisma.lecturasCountOrderByAggregateInput
   _avg?: Prisma.lecturasAvgOrderByAggregateInput
@@ -318,6 +329,7 @@ export type lecturasScalarWhereWithAggregatesInput = {
   horas?: Prisma.IntNullableWithAggregatesFilter<"lecturas"> | number | null
   minutos?: Prisma.IntNullableWithAggregatesFilter<"lecturas"> | number | null
   segundos?: Prisma.IntNullableWithAggregatesFilter<"lecturas"> | number | null
+  fecha_hora?: Prisma.DateTimeNullableWithAggregatesFilter<"lecturas"> | Date | string | null
   codigo_estancia?: Prisma.StringWithAggregatesFilter<"lecturas"> | string
 }
 
@@ -328,6 +340,7 @@ export type lecturasCreateInput = {
   horas?: number | null
   minutos?: number | null
   segundos?: number | null
+  fecha_hora?: Date | string | null
   estancias: Prisma.estanciasCreateNestedOneWithoutLecturasInput
 }
 
@@ -339,6 +352,7 @@ export type lecturasUncheckedCreateInput = {
   horas?: number | null
   minutos?: number | null
   segundos?: number | null
+  fecha_hora?: Date | string | null
   codigo_estancia: string
 }
 
@@ -349,6 +363,7 @@ export type lecturasUpdateInput = {
   horas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minutos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   segundos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   estancias?: Prisma.estanciasUpdateOneRequiredWithoutLecturasNestedInput
 }
 
@@ -360,6 +375,7 @@ export type lecturasUncheckedUpdateInput = {
   horas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minutos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   segundos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   codigo_estancia?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -371,6 +387,7 @@ export type lecturasCreateManyInput = {
   horas?: number | null
   minutos?: number | null
   segundos?: number | null
+  fecha_hora?: Date | string | null
   codigo_estancia: string
 }
 
@@ -381,6 +398,7 @@ export type lecturasUpdateManyMutationInput = {
   horas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minutos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   segundos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type lecturasUncheckedUpdateManyInput = {
@@ -391,6 +409,7 @@ export type lecturasUncheckedUpdateManyInput = {
   horas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minutos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   segundos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   codigo_estancia?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -418,6 +437,7 @@ export type lecturasCountOrderByAggregateInput = {
   horas?: Prisma.SortOrder
   minutos?: Prisma.SortOrder
   segundos?: Prisma.SortOrder
+  fecha_hora?: Prisma.SortOrder
   codigo_estancia?: Prisma.SortOrder
 }
 
@@ -438,6 +458,7 @@ export type lecturasMaxOrderByAggregateInput = {
   horas?: Prisma.SortOrder
   minutos?: Prisma.SortOrder
   segundos?: Prisma.SortOrder
+  fecha_hora?: Prisma.SortOrder
   codigo_estancia?: Prisma.SortOrder
 }
 
@@ -449,6 +470,7 @@ export type lecturasMinOrderByAggregateInput = {
   horas?: Prisma.SortOrder
   minutos?: Prisma.SortOrder
   segundos?: Prisma.SortOrder
+  fecha_hora?: Prisma.SortOrder
   codigo_estancia?: Prisma.SortOrder
 }
 
@@ -510,6 +532,7 @@ export type lecturasCreateWithoutEstanciasInput = {
   horas?: number | null
   minutos?: number | null
   segundos?: number | null
+  fecha_hora?: Date | string | null
 }
 
 export type lecturasUncheckedCreateWithoutEstanciasInput = {
@@ -520,6 +543,7 @@ export type lecturasUncheckedCreateWithoutEstanciasInput = {
   horas?: number | null
   minutos?: number | null
   segundos?: number | null
+  fecha_hora?: Date | string | null
 }
 
 export type lecturasCreateOrConnectWithoutEstanciasInput = {
@@ -559,6 +583,7 @@ export type lecturasScalarWhereInput = {
   horas?: Prisma.IntNullableFilter<"lecturas"> | number | null
   minutos?: Prisma.IntNullableFilter<"lecturas"> | number | null
   segundos?: Prisma.IntNullableFilter<"lecturas"> | number | null
+  fecha_hora?: Prisma.DateTimeNullableFilter<"lecturas"> | Date | string | null
   codigo_estancia?: Prisma.StringFilter<"lecturas"> | string
 }
 
@@ -570,6 +595,7 @@ export type lecturasCreateManyEstanciasInput = {
   horas?: number | null
   minutos?: number | null
   segundos?: number | null
+  fecha_hora?: Date | string | null
 }
 
 export type lecturasUpdateWithoutEstanciasInput = {
@@ -579,6 +605,7 @@ export type lecturasUpdateWithoutEstanciasInput = {
   horas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minutos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   segundos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type lecturasUncheckedUpdateWithoutEstanciasInput = {
@@ -589,6 +616,7 @@ export type lecturasUncheckedUpdateWithoutEstanciasInput = {
   horas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minutos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   segundos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type lecturasUncheckedUpdateManyWithoutEstanciasInput = {
@@ -599,6 +627,7 @@ export type lecturasUncheckedUpdateManyWithoutEstanciasInput = {
   horas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minutos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   segundos?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fecha_hora?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -611,6 +640,7 @@ export type lecturasSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   horas?: boolean
   minutos?: boolean
   segundos?: boolean
+  fecha_hora?: boolean
   codigo_estancia?: boolean
   estancias?: boolean | Prisma.estanciasDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lecturas"]>
@@ -625,10 +655,11 @@ export type lecturasSelectScalar = {
   horas?: boolean
   minutos?: boolean
   segundos?: boolean
+  fecha_hora?: boolean
   codigo_estancia?: boolean
 }
 
-export type lecturasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "temperatura_aula" | "humedad_aula" | "fecha" | "horas" | "minutos" | "segundos" | "codigo_estancia", ExtArgs["result"]["lecturas"]>
+export type lecturasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "temperatura_aula" | "humedad_aula" | "fecha" | "horas" | "minutos" | "segundos" | "fecha_hora" | "codigo_estancia", ExtArgs["result"]["lecturas"]>
 export type lecturasInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   estancias?: boolean | Prisma.estanciasDefaultArgs<ExtArgs>
 }
@@ -646,6 +677,7 @@ export type $lecturasPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     horas: number | null
     minutos: number | null
     segundos: number | null
+    fecha_hora: Date | null
     codigo_estancia: string
   }, ExtArgs["result"]["lecturas"]>
   composites: {}
@@ -1024,6 +1056,7 @@ export interface lecturasFieldRefs {
   readonly horas: Prisma.FieldRef<"lecturas", 'Int'>
   readonly minutos: Prisma.FieldRef<"lecturas", 'Int'>
   readonly segundos: Prisma.FieldRef<"lecturas", 'Int'>
+  readonly fecha_hora: Prisma.FieldRef<"lecturas", 'DateTime'>
   readonly codigo_estancia: Prisma.FieldRef<"lecturas", 'String'>
 }
     

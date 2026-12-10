@@ -26,9 +26,6 @@ export class EstanciasController {
     @Param('codigo') id: string,
     @Body() dto: UpdateTemperaturaConfortDto,
   ) {
-    return this.estanciasService.actualizaTemperaturaConfort(
-      id,
-      dto.temperaturaConfort,
-    );
+    return this.estanciasService.updateTemperaturaConfort(id, dto);
   }
 }

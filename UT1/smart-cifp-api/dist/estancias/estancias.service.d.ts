@@ -1,4 +1,5 @@
 import { PrismaService } from '../prisma/prisma.service.js';
+import { UpdateTemperaturaConfortDto } from './dto/update-estancias.dto.js';
 export declare class EstanciasService {
     private readonly prisma;
     constructor(prisma: PrismaService);
@@ -17,7 +18,7 @@ export declare class EstanciasService {
     }>;
     NumeroTotalRadiadores(): Promise<number>;
     NumeroRadiadoresEstancias(id: string): Promise<number>;
-    actualizaTemperaturaConfort(id: string, temperatura: number): Promise<{
+    updateTemperaturaConfort(codigo: string, dto: UpdateTemperaturaConfortDto): Promise<{
         codigo: string;
         metros: number | null;
         nRadiadores: number | null;

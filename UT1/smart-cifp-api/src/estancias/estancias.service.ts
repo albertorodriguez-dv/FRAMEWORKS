@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { UpdateTemperaturaConfortDto } from './dto/update-estancias.dto.js';
 
 const INCLUDE_ESTANCIA = {
   temperatura_programada: {
@@ -70,21 +71,36 @@ export class EstanciasService {
     return (await this.getOne(id)).nRadiadores ?? 0;
   }
 
-  async actualizaTemperaturaConfort(id: string, temperatura: number) {
-    await this.getOne(id);
+  async updateTemperaturaConfort(
+    codigo: string,
+    dto: UpdateTemperaturaConfortDto,
+  ) {
+    await this.prisma.$transaction(async (tx) => {
+      const estancia = await tx.estancias.findUnique({
+        where: { codigo_estancia: codigo },
+      });
+      if (!estancia) {
+        throw new NotFoundException(
+          `No existe una estancia con el código: ${codigo}`,
+        );
+      }
 
-    const ahora = new Date();
-    await this.prisma.temperatura_programada.create({
-      data: {
-        temperatura_confort: temperatura,
-        fecha: ahora,
-        horas: ahora.getHours(),
-        minutos: ahora.getMinutes(),
-        segundos: ahora.getSeconds(),
-        codigo_estancia: id,
-      },
+      const ahora = new Date();
+
+      await tx.temperatura_programada.create({
+        data: {
+          codigo_estancia: codigo,
+          temperatura_confort: dto.temperaturaConfort,
+          fecha: new Date(
+            Date.UTC(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()),
+          ),
+          horas: ahora.getHours(),
+          minutos: ahora.getMinutes(),
+          segundos: ahora.getSeconds(),
+        },
+      });
     });
 
-    return this.getOne(id);
+    return this.getOne(codigo);
   }
 }

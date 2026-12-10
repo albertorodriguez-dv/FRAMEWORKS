@@ -6,7 +6,7 @@ services:
     environment:
       MARIADB_ROOT_PASSWORD: rootpass
     ports:
-      - '3307:3306'
+      - "3307:3306"
     volumes:
       - mariadb-data:/var/lib/mysql
       - ./docker/init:/docker-entrypoint-initdb.d:ro
