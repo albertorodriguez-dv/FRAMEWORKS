@@ -1,3 +1,4 @@
+
 services:
   mariadb:
     image: mariadb:11
@@ -5,6 +6,7 @@ services:
     restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: BBDDIoT
     ports:
       - "3307:3306"
     volumes:

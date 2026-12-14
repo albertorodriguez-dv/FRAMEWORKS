@@ -4,7 +4,7 @@ import { LecturasService } from './lecturas.service.js';
 
 @Controller('lecturas')
 export class LecturasController {
-  constructor(private readonly lecturasService: LecturasService) {}
+  constructor(private readonly lecturasService: LecturasService) { }
 
   @Get()
   findAll(@Query() query: FindLecturasDto) {
