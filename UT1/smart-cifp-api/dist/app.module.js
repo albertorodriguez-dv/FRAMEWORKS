@@ -13,13 +13,13 @@ const app_service_1 = require("./app.service");
 const estancias_module_1 = require("./estancias/estancias.module");
 const prisma_module_1 = require("./prisma/prisma.module");
 const lecturas_module_1 = require("./lecturas/lecturas.module");
-const estados_radiadores_module_1 = require("./estados-radiadores/estados-radiadores.module");
+const temperatura_programada_module_1 = require("./temperatura-programada/temperatura-programada.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        imports: [prisma_module_1.PrismaModule, estancias_module_1.EstanciasModule, lecturas_module_1.LecturasModule, estados_radiadores_module_1.EstadosRadiadoresModule],
+        imports: [prisma_module_1.PrismaModule, estancias_module_1.EstanciasModule, lecturas_module_1.LecturasModule, temperatura_programada_module_1.TemperaturaProgramadaModule],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
     })

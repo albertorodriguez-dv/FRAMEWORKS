@@ -14,6 +14,9 @@ export class TemperaturaProgramadaController {
 
   @Get('devolver')
   devolverTemperaturasProgramadas(@Query() filtro: DevolverTemperaturaProgramadaDto) {
-    return this.temperaturaProgramadaService.devolverNuevaTemperatura(dto);
+    // Se pasa el filtro al service, que devuelve solo las temperaturas que coinciden
+    return this.temperaturaProgramadaService.devolverNuevaTemperatura(filtro);
   }
 }
+
+// http://localhost:3000/temperatura-programada/devolver?codigoEstancia=A27&desde=2026-12-01&hasta=2026-12-17&limite=10&desplazamiento=0
