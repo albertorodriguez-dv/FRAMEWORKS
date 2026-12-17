@@ -5,9 +5,12 @@ import { EstanciasModule } from './estancias/estancias.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { LecturasModule } from './lecturas/lecturas.module';
 import { EstadosRadiadoresModule } from './estados-radiadores/estados-radiadores.module';
+import { TemperaturaProgramadaModule } from './temperatura-programada/temperatura-programada.module';
+import { TemperaturaProgramadaModule } from './temperatura-programada/temperatura-programada.module';
+import { TemperaturaProgramadaModule } from './temperatura-programada/temperatura-programada.module';
 
 @Module({
-  imports: [PrismaModule, EstanciasModule, LecturasModule, EstadosRadiadoresModule],
+  imports: [PrismaModule, EstanciasModule, LecturasModule, EstadosRadiadoresModule, TemperaturaProgramadaModule],
   controllers: [AppController],
   providers: [AppService],
 })

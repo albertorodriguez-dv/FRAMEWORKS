@@ -32,7 +32,7 @@ function toApiEstancia(e: {
 
 @Injectable()
 export class EstanciasService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   async getAll() {
     const estancias = await this.prisma.estancias.findMany({

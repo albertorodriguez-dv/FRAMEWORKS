@@ -4,7 +4,7 @@ import { EstanciasService } from './estancias.service.js';
 
 @Controller('estancias')
 export class EstanciasController {
-  constructor(private readonly estanciasService: EstanciasService) {}
+  constructor(private readonly estanciasService: EstanciasService) { }
 
   @Get()
   findAll() {
